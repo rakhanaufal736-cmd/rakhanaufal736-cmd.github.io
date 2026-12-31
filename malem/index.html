@@ -5,8 +5,8 @@
 <style>html,body{height:100%;margin:0}body{background:#3b1f8f;color:#fff3d6;font:600 19px/1.4 system-ui,sans-serif;display:grid;place-items:center;text-align:center;padding:0 24px;box-sizing:border-box}</style></head>
 <body><p id="m">Bentar ya...</p><script>
 (async()=>{const m=document.getElementById('m');try{const k=decodeURIComponent(location.hash.slice(1));if(!k)throw 0;
-const s=Uint8Array.from(atob('fdkegGcmNNdIbrY6PZ1ZKg=='),c=>c.charCodeAt(0)),b=await crypto.subtle.importKey('raw',new TextEncoder().encode(k),'PBKDF2',false,['deriveKey']),y=await crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:200000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt']);
-const g=async n=>{for(let i=0;;i++)try{const r=await fetch(n+'.bin');if(!r.ok)throw 1;const d=await r.arrayBuffer();return await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(d,0,12)},y,new Uint8Array(d,12))}catch(e){if(i>1)throw e;await new Promise(z=>setTimeout(z,700))}};
+const s=Uint8Array.from(atob('Rft5PxFERz7C0QCaUyzVww=='),c=>c.charCodeAt(0)),b=await crypto.subtle.importKey('raw',new TextEncoder().encode(k),'PBKDF2',false,['deriveKey']),y=await crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:200000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt']);
+const g=async n=>{for(let i=0;;i++)try{const r=await fetch(n+'.bin',{cache:'no-cache'});if(!r.ok)throw 1;const d=await r.arrayBuffer();return await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(d,0,12)},y,new Uint8Array(d,12))}catch(e){if(i>1)throw e;await new Promise(z=>setTimeout(z,700))}};
 window.ambil=async n=>{const q=window.__m[n];return URL.createObjectURL(new Blob([await g(q[0])],{type:q[1]}))};
 const t=new TextDecoder().decode(await g('x'));document.open();document.write(t);document.close()}catch(e){m.textContent='Linknya kurang lengkap. Minta link yang utuh ya.'}})();
 addEventListener('hashchange',()=>location.reload());
