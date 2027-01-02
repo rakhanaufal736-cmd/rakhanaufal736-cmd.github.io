@@ -3,515 +3,452 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roll It Love It, roti gulung ubi Cilembu</title>
-<meta name="description" content="Roti gulung empuk isi pasta ubi Cilembu. Varian keju dan kopi, mulai Rp13.000. Ambil di Kantin Sapta atau diantar sekitar IPB University.">
-<meta name="theme-color" content="#7EA5E8">
-<meta property="og:title" content="Roll It Love It, roti gulung ubi Cilembu">
-<meta property="og:description" content="Varian keju dan kopi, mulai Rp13.000. Pesan dari HP, ambil di Kantin Sapta atau diantar.">
+<title>Roll It Love It</title>
+<meta name="description" content="Roti gulung isi ubi Cilembu. Keju atau kopi, mulai Rp13.000.">
+<meta name="theme-color" content="#5B372B">
+<meta property="og:title" content="Roll It Love It">
+<meta property="og:description" content="Roti gulung isi ubi Cilembu. Keju atau kopi, mulai Rp13.000.">
 <meta property="og:image" content="https://rakhanaufal736-cmd.github.io/rollit/assets/og.jpg">
 <link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/dynapuff.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/kebu.webp" as="image">
 <style>
 @font-face{font-family:DynaPuff;src:url(assets/dynapuff.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Gabarito;src:url(assets/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{
-  --kopi:#44271F; --kopi-tua:#2A1510; --biru:#7EA5E8; --biru-muda:#E4EDFD; --biru-tua:#2C4C8F;
-  --mentega:#FBE38A; --mocha:#E8D0A0; --karamel:#E5933F; --krim:#FFFEF6; --merah:#B3261E;
-  --roll:cubic-bezier(.3,.9,.3,1);
-}
+:root{--kopi:#44271F;--kopi-tua:#2A1510;--susu:#5B372B;--biru:#7EA5E8;--biru-muda:#EAF1FE;--biru-tua:#2C4C8F;--mentega:#FBE38A;--mocha:#E8D0A0;--merah:#B3261E;--ease:cubic-bezier(.3,.9,.3,1)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
-body{font-family:Gabarito,system-ui,sans-serif;font-size:17px;line-height:1.45;color:var(--kopi);background:var(--biru-muda);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Gabarito,system-ui,sans-serif;font-size:17px;line-height:1.35;color:var(--kopi);background:#fff;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none;touch-action:manipulation}
-img{display:block;max-width:100%}
-fieldset{border:0;padding:0;min-width:0}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+img{display:block}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.puff{font-family:DynaPuff,Gabarito,sans-serif;font-weight:600;line-height:1}
 :focus-visible{outline:3px solid var(--biru-tua);outline-offset:3px}
-h1,h2,.puff{font-family:DynaPuff,Gabarito,sans-serif;font-weight:600;line-height:1.05}
+.ik{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* ---------- hero ---------- */
-.hero{--bg:var(--biru);--huruf:var(--mentega);--tepi:var(--kopi);--teks:var(--kopi-tua);
-  position:relative;background:var(--bg);color:var(--teks);transition:background-color .6s,color .6s;overflow-x:clip}
-.hero[data-rasa=kobu]{--bg:#5B372B;--huruf:var(--mocha);--tepi:var(--kopi-tua);--teks:#FBEFD6}
-.hero :focus-visible{outline-color:currentColor}
-.isi-hero{position:relative;max-width:1180px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 20px 20px;
-  min-height:min(100svh,860px);display:flex;flex-direction:column}
-.atas{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:5}
-.atas img{width:104px;height:auto}
-.atas a{color:inherit;font-weight:600;text-underline-offset:4px;padding:12px 0}
-.panggung{position:relative;flex:1;min-height:410px;touch-action:pan-y}
-.stiker{position:absolute;left:3px;top:26px;z-index:4;isolation:isolate;transform:rotate(-4deg);transform-origin:0 50%;
-  font-size:clamp(68px,20.5vw,92px);letter-spacing:-.02em;color:var(--huruf);transition:color .5s}
-.stiker span{display:block;position:relative;line-height:.86;width:max-content}
-.stiker span+span{margin-left:.16em}
-.stiker span::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:var(--tepi);-webkit-text-stroke:.28em var(--tepi);stroke-linejoin:round;transition:color .5s}
-.gulung{--d:min(112vw,58svh,520px);position:absolute;width:var(--d);height:var(--d);left:calc(100% + 20px - var(--d)*.86);bottom:-8px}
-.gulung .putar{position:absolute;inset:0;transition:transform .9s var(--roll),opacity .01s .9s;opacity:0}
-.gulung .putar.kiri{transform:translateX(-170%) rotate(-400deg)}
-.gulung .putar.kanan{transform:translateX(150%) rotate(400deg)}
-.gulung .putar.on{transform:none;opacity:1;transition:transform .9s var(--roll),opacity 0s}
-.gulung img{width:100%;height:100%;rotate:var(--scroll,0deg)}
-.maskot{position:absolute;z-index:3;width:clamp(92px,29vw,134px);height:auto;right:-6px;bottom:4%;transition:opacity .3s}
-.label{position:absolute;z-index:4;left:0;font-size:clamp(16px,4.5vw,20px);line-height:1;color:var(--mocha);isolation:isolate}
-.label b{font-weight:500;position:relative;display:block;width:max-content;white-space:pre-line}
-.label b::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;-webkit-text-stroke:.5em var(--kopi);color:var(--kopi);white-space:pre-line}
-.label i{position:absolute;left:calc(100% + 12px);top:50%;width:var(--w,44px);height:3px;background:var(--karamel);transform-origin:0 50%;rotate:var(--r,0deg)}
-.label i::before{content:"";position:absolute;left:-5px;top:-5px;width:13px;height:13px;border-radius:50%;background:inherit}
-.l1{top:44%}.l2{top:61%}.l3{top:78%}
-.bawah{position:relative;z-index:5;display:grid;gap:14px;padding-top:16px}
-.ket{font-size:18px;line-height:1.35;max-width:34ch}
-.pilih-rasa{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:99px;background:color-mix(in srgb,var(--kopi-tua) 22%,transparent)}
-.pilih-rasa button{min-height:48px;border-radius:99px;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;gap:8px;color:inherit}
-.pilih-rasa img{width:30px;height:30px}
-.pilih-rasa button[aria-pressed=true]{background:var(--huruf);color:var(--kopi-tua)}
-.utama{min-height:58px;border-radius:18px;background:var(--krim);color:var(--kopi-tua);font-weight:800;font-size:20px;text-decoration:none;
-  display:flex;align-items:center;justify-content:space-between;padding:0 22px;width:100%;white-space:nowrap}
-.utama:active,.cta:active{transform:scale(.98)}
-.utama small{font-size:17px;font-weight:600}
-.leleh{display:block;width:100%;height:84px;fill:var(--biru);transition:fill .6s;margin-bottom:-22px;position:relative;z-index:1;pointer-events:none}
-.hero[data-rasa=kobu]+.leleh{fill:#5B372B}
+.app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 
-/* ---------- pesan ---------- */
-main{max-width:600px;margin:auto;padding:0 20px 150px}
-main section{padding-top:52px}
-main section:first-child{padding-top:28px}
-h2{font-size:34px;letter-spacing:-.01em;margin-bottom:6px;text-wrap:balance}
-.sub{margin-bottom:18px;max-width:46ch}
-h3,legend,.lbl{font-size:18px;font-weight:700;padding:0}
+/* panggung: krim kopi turun sesuai porsi kopi */
+.panggung{position:relative;flex:1 0 320px;background:var(--biru);overflow:hidden;isolation:isolate}
+.krim{position:absolute;left:0;right:0;top:0;height:100%;z-index:-1;color:var(--susu);transform:translateY(calc(-100% - 120px + var(--turun,0px)));transition:transform .9s var(--ease)}
+.krim::before{content:"";position:absolute;inset:-130px 0 0;background:currentColor}
+.krim svg{position:absolute;top:calc(100% - 1px);left:50%;translate:-50% 0;width:1440px;height:110px;fill:currentColor}
+.judul{position:absolute;left:18px;top:calc(25px + env(safe-area-inset-top));z-index:3;isolation:isolate;rotate:-3deg;transform-origin:0 50%;font-size:clamp(44px,13.2vw,58px);letter-spacing:-.02em;color:var(--mentega);pointer-events:none}
+.judul span{display:block;position:relative;width:max-content;line-height:.88}
+.judul span+span{margin-left:.2em}
+.judul span::before{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;z-index:-1;color:var(--kopi-tua);-webkit-text-stroke:.28em var(--kopi-tua)}
+.logo{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));width:84px;height:auto;z-index:2}
+.area{position:absolute;inset:calc(112px + env(safe-area-inset-top)) 8px 24px}
+.roti{position:absolute;left:0;top:0;width:var(--s);height:var(--s);border-radius:50%;transform:translate(var(--x),var(--y));transition:transform .65s var(--ease),width .65s var(--ease),height .65s var(--ease)}
+.roti img{width:100%;height:100%;rotate:var(--r);pointer-events:none;-webkit-user-drag:none}
+.roti.putar img{animation:putar .55s var(--ease)}
+.roti.luar{transform:translate(110vw,var(--y)) rotate(400deg)}
+.roti.masuk{transform:translate(-60vw,var(--y)) rotate(-400deg);transition:none}
+.roti:active img{scale:.93}
+.roti:focus-visible{outline-color:#fff}
+@keyframes putar{from{transform:rotate(-260deg) scale(.55)}}
+.maskot{position:absolute;right:10px;bottom:14px;width:78px;height:auto;z-index:2;pointer-events:none}
+.maskot.goyang{animation:goyang .5s}
+@keyframes goyang{30%{transform:translateY(-16px) rotate(-12deg)}65%{transform:translateY(0) rotate(8deg)}}
+.balik{position:absolute;left:14px;top:calc(12px + env(safe-area-inset-top));z-index:4;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.app:not([data-l="1"]) .panggung{flex:0 0 calc(94px + env(safe-area-inset-top))}
+.app:not([data-l="1"]) :is(.judul,.logo,.maskot){display:none}
+.app:not([data-l="1"]) .area{inset:calc(8px + env(safe-area-inset-top)) 14px 28px 78px}
+.app:not([data-l="1"]) .roti{pointer-events:none}
 
-.paket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.paket label{position:relative;background:var(--krim);border-radius:20px;padding:14px 14px 13px;cursor:pointer;display:flex;flex-direction:column;min-height:136px;transition:background-color .2s}
-.paket label.lebar{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;min-height:84px}
-.paket input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.paket .n{font-size:50px;line-height:.95;color:var(--biru-tua)}
-.paket .lebar .n{min-width:64px}
-.paket .h{font-weight:800;font-size:19px;margin-top:auto}
-.paket .p{font-size:15px;line-height:1.25}
-.paket label:has(:checked){background:var(--mentega);box-shadow:inset 0 0 0 3px var(--kopi)}
-.paket label:has(:checked) .n{color:var(--kopi)}
+/* lembar */
+.lembar{position:relative;z-index:2;background:#fff;border-radius:28px 28px 0 0;margin-top:-22px;padding:20px 18px 10px;width:100%}
+.app:not([data-l="1"]) .lembar{flex:1}
+.langkah.maju{animation:geser .4s var(--ease)}
+@keyframes geser{from{transform:translateX(36px);opacity:0}}
+h2{font-size:30px;margin-bottom:16px}
+
+.paket{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;border:0;padding:0;min-width:0}
+.paket label{position:relative;height:78px;border-radius:18px;background:var(--biru-muda);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:background-color .2s,transform .3s var(--ease)}
+.paket input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.paket .puff{font-size:30px}
+.paket b{font-size:16px;font-weight:700;line-height:1}
+.paket label:has(:checked){background:var(--mentega);transform:translateY(-4px);box-shadow:0 4px 0 var(--kopi)}
 .paket label:has(:focus-visible){outline:3px solid var(--biru-tua);outline-offset:3px}
+.untung{min-height:24px;margin:13px 0 11px;font-weight:600;text-align:center;font-size:16px;display:flex;align-items:center;justify-content:center;gap:7px;width:100%}
+.untung .ik{width:21px;height:21px}
+button.untung{text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 
-.baris{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.step{display:flex;align-items:center;background:var(--krim);border-radius:99px;padding:4px}
-.step button{width:46px;height:46px;border-radius:50%;background:var(--kopi);color:var(--krim);font-size:26px;line-height:1;font-weight:600;display:grid;place-items:center}
-.step button:disabled{background:#D6DDEC;color:#7A7480;cursor:default}
-.step input{width:58px;text-align:center;border:0;background:none;font-weight:800;font-size:21px;height:46px;border-radius:10px;-moz-appearance:textfield;appearance:textfield}
-.step input::-webkit-inner-spin-button{-webkit-appearance:none}
-.jumlah{margin-top:20px}
-.jumlah p{font-size:16px}
-.saran{margin-top:14px;width:100%;text-align:left;background:var(--mentega);border-radius:16px;padding:14px 16px;font-weight:600}
-.saran u{text-underline-offset:3px;font-weight:800}
+.porsi{display:flex;justify-content:space-between;font-size:21px;margin-bottom:8px}
+.porsi span:first-child{color:var(--biru-tua)}
+.geser{position:relative;height:56px;border-radius:99px;background:var(--susu);touch-action:pan-y;cursor:grab;overflow:visible;--p:.5;user-select:none;-webkit-user-select:none}
+.geser::before{content:"";position:absolute;left:0;top:0;bottom:0;border-radius:99px 0 0 99px;background:var(--biru);width:calc(28px + (100% - 56px)*var(--p));transition:width .3s var(--ease)}
+.geser img{position:absolute;top:-4px;width:64px;height:64px;left:calc((100% - 64px)*var(--p));rotate:calc(var(--p)*540deg);transition:left .3s var(--ease),rotate .3s var(--ease);pointer-events:none}
+.geser input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;margin:0}
+.geser:has(:focus-visible){outline:3px solid var(--biru-tua);outline-offset:6px}
 
-.nampan{background:var(--kopi);border-radius:30px;padding:18px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:var(--g,8px);min-height:210px}
-.nampan button{width:var(--s);aspect-ratio:1;border-radius:50%;padding:0;position:relative}
-.nampan button:focus-visible{outline-color:var(--mentega)}
-.nampan img{width:100%;height:100%;pointer-events:none}
-.nampan .baru img{animation:guling .5s var(--roll)}
-@keyframes guling{from{transform:translateX(-45%) rotate(-240deg) scale(.7);opacity:.2}}
-.cepat{display:flex;gap:8px;margin:12px 0 20px}
-.cepat button{flex:1;min-height:46px;border-radius:99px;background:var(--krim);font-weight:700;font-size:16px}
-.cepat button:active{background:var(--mentega)}
-.rasa{padding:6px 0}
-.rasa .nm{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px;line-height:1.15}
-.rasa .nm img{width:52px;height:52px}
-.rasa .nm small{display:block;font-weight:400;font-size:15px}
-
-.isian{margin-top:18px}
-.isian .lbl{display:block;margin-bottom:7px}
-.isian .lbl span{font-weight:400;font-size:16px}
-.isian input,.isian textarea{width:100%;min-height:56px;background:var(--krim);border:2px solid transparent;border-radius:16px;padding:14px 16px;font-size:18px}
-.isian textarea{min-height:92px;resize:vertical;display:block}
-.isian input::placeholder,.isian textarea::placeholder{color:#74697A}
-.isian :is(input,textarea):focus{outline:0;border-color:var(--biru-tua)}
-.isian [aria-invalid=true]{border-color:var(--merah)}
-.galat{color:var(--merah);font-weight:600;font-size:16px;margin-top:6px}
+/* data */
+.pilih{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;min-width:0;margin-bottom:12px}
+.pilih label{position:relative;border-radius:20px;background:var(--biru-muda);padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pilih input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.pilih .ik{width:28px;height:28px;margin-bottom:4px}
+.pilih b{font-size:19px;line-height:1.15}
+.pilih span{font-size:16px}
+.pilih label:has(:checked){background:var(--mentega);box-shadow:inset 0 0 0 2.5px var(--kopi)}
+.pilih label:has(:focus-visible){outline:3px solid var(--biru-tua);outline-offset:3px}
+.pilih.salah label{box-shadow:inset 0 0 0 2px var(--merah)}
+.kolom{display:block;position:relative;background:var(--biru-muda);border-radius:18px;padding:10px 16px 8px;margin-bottom:10px;border:2px solid transparent;cursor:text}
+.kolom>span{display:block;font-size:15px;font-weight:600}
+.kolom input,.kolom textarea{width:100%;border:0;background:none;outline:0;font-size:19px;font-weight:600;padding:2px 0 4px;display:block;resize:none;border-radius:0}
+.kolom ::placeholder{color:#6B6F86;font-weight:400;opacity:1}
+.kolom:focus-within{border-color:var(--biru-tua);background:#fff}
+.kolom.salah{border-color:var(--merah)}
+.galat{color:var(--merah);font-weight:600;font-size:16px;margin:-4px 0 10px 4px}
 .galat:empty{display:none}
-.opsi{display:grid;gap:10px;margin-top:10px}
-.opsi.dua{grid-template-columns:1fr 1fr}
-.opsi label{position:relative;background:var(--krim);border-radius:18px;padding:15px 16px 15px 52px;cursor:pointer;line-height:1.3}
-.opsi b{display:block;font-size:18px}
-.opsi small{font-size:16px}
-.opsi input{position:absolute;left:16px;top:16px;width:22px;height:22px;accent-color:var(--kopi)}
-.opsi label:has(:checked){background:var(--mentega)}
-.opsi label:has(:focus-visible){outline:3px solid var(--biru-tua);outline-offset:2px}
-.opsi input:focus-visible{outline:0}
 
-/* ---------- bayar ---------- */
-.rinci{display:grid;gap:6px;margin:16px 0 20px}
-.rinci div{display:flex;justify-content:space-between;gap:16px}
-.rinci .tot{border-top:2px dashed var(--kopi);padding-top:12px;margin-top:6px;align-items:center}
-.tot strong{font-size:36px;color:var(--kopi)}
-.salin{min-height:46px;padding:0 18px;border-radius:99px;background:var(--kopi);color:var(--krim);font-weight:700;font-size:16px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.panel{background:#fff;border-radius:24px;padding:18px;margin-top:12px;text-align:center}
-.panel img{width:min(100%,330px);height:auto;margin:auto}
-.panel p{margin:8px auto 14px;max-width:36ch}
-.rek{text-align:left}
-.rek .no{font-size:28px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.bukti{margin-top:12px;display:flex;align-items:center;gap:14px;background:var(--krim);border:2px dashed var(--biru-tua);border-radius:20px;padding:16px;cursor:pointer;position:relative;min-height:92px}
-.bukti:has(:focus-visible){outline:3px solid var(--biru-tua);outline-offset:3px}
-.bukti input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.bukti img{width:60px;height:60px;object-fit:cover;border-radius:10px;flex:none}
-.bukti b{display:block;overflow-wrap:anywhere}
-.bukti.ada{background:var(--mentega);border-style:solid;border-color:var(--kopi)}
+/* bayar */
+.total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.total .puff{font-size:40px;letter-spacing:-.01em}
+.total p{font-size:16px;margin-top:5px}
+.bulat{min-height:46px;padding:0 16px;border-radius:99px;background:var(--biru-muda);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.bulat .ik{width:20px;height:20px}
+.tab{display:grid;grid-template-columns:1fr 1fr;background:var(--biru-muda);border-radius:99px;padding:4px;margin-bottom:12px}
+.tab button{min-height:46px;border-radius:99px;font-weight:700;font-size:18px}
+.tab [aria-selected=true]{background:var(--kopi);color:#fff}
+.kartu{border-radius:26px;text-align:center}
+.qr{background:var(--mentega);padding:14px}
+.qr img.kode{width:clamp(216px,35dvh,300px);height:auto;margin:0 auto 10px;border-radius:16px;image-rendering:pixelated}
+.qr b,.sea b{display:block;font-size:18px;line-height:1.2}
+.qr small{font-size:14px;display:block;margin:1px 0 10px}
+.qr .bulat,.sea .bulat{background:#fff}
+.sea{background:var(--mentega);padding:34px 16px 26px}
+.sea .no{font-size:31px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.03em;margin:2px 0 4px}
+.sea .bulat{margin-top:18px}
 
-.bar{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--kopi);color:var(--krim);padding:12px 20px calc(12px + env(safe-area-inset-bottom));transition:transform .35s var(--roll),visibility .35s}
-.bar.sembunyi{transform:translateY(110%);visibility:hidden}
-.bar>div{max-width:600px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.bar .t{font-size:25px;font-weight:800;line-height:1.1;display:block;font-variant-numeric:tabular-nums}
-.bar small{font-size:15px}
-.cta{min-height:54px;padding:0 22px;border-radius:16px;background:var(--mentega);color:var(--kopi-tua);font-weight:800;font-size:18px;white-space:nowrap}
-.bar :focus-visible{outline-color:var(--krim)}
+/* selesai */
+.akhir{text-align:center;padding-top:6px}
+.akhir>img{width:150px;height:auto;margin:0 auto 14px}
+.akhir h2{font-size:38px;margin-bottom:20px}
+.tugas{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;border-radius:20px;padding:0 18px;margin-bottom:10px;background:var(--biru-muda);font-weight:700;font-size:19px;text-align:left}
+.tugas :is(.panah,.cek){margin-left:auto}
+.tugas.beres{background:var(--mentega)}
+.tugas.beres .panah,.tugas:not(.beres) .cek{display:none}
+.catat{font-size:16px;margin:4px 0 14px}
+.tautan{display:flex;justify-content:center;gap:26px;margin-top:14px}
+.tautan>*{min-height:46px;display:inline-flex;align-items:center;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:4px}
 
-dialog{border:0;padding:0;color:inherit;background:transparent;width:100%;max-width:600px;max-height:92dvh;margin:auto auto 0;border-radius:30px 30px 0 0;overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:rgb(42 21 16/.72)}
-dialog[open]{animation:naik .4s var(--roll)}
-@keyframes naik{from{transform:translateY(60%)}}
-.lembar{background:var(--mentega);border-radius:30px 30px 0 0;padding:26px 22px calc(24px + env(safe-area-inset-bottom));position:relative}
-.lembar .mk{width:84px;height:auto;float:right;margin:0 44px 4px 10px}
-.tutup{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;font-size:28px;line-height:1;background:var(--krim)}
-#ket-kirim{clear:both}
-#ringkas{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:16px;background:var(--krim);border-radius:18px;padding:16px;margin:16px 0;max-height:34dvh;overflow:auto}
-.kirim{display:grid;gap:10px}
-.kirim .salin{min-height:56px;border-radius:16px;font-size:18px}
-.kirim .alt{background:var(--krim);color:var(--kopi-tua)}
-.kirim p{font-size:16px}
-.ulang{margin-top:12px;width:100%;min-height:46px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
-.toast{position:fixed;z-index:30;left:50%;bottom:110px;translate:-50% 0;background:var(--kopi-tua);color:var(--krim);padding:12px 20px;border-radius:99px;font-weight:600;transition:opacity .2s;opacity:0;pointer-events:none;white-space:nowrap}
+/* bar bawah */
+.bar{position:sticky;bottom:0;z-index:5;background:#fff;padding:10px 18px calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:stretch}
+.qty{display:flex;align-items:center;background:var(--biru-muda);border-radius:20px;padding:0 4px;flex:none}
+.qty button{width:44px;height:52px;font-size:28px;font-weight:600;line-height:1}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty output{min-width:26px;text-align:center;font-weight:800;font-size:20px}
+.cta{flex:1;min-height:60px;border-radius:20px;background:var(--kopi);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 20px;white-space:nowrap}
+.cta.tengah{justify-content:center}
+.cta:active{transform:scale(.98)}
+.cta span+span{color:var(--mentega)}
+.thumb{width:60px;height:60px;border-radius:16px;overflow:hidden;flex:none;background:var(--mentega);display:grid;place-items:center;box-shadow:inset 0 0 0 2.5px var(--kopi)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.toast{position:fixed;z-index:30;left:50%;bottom:110px;translate:-50% 0;background:var(--kopi-tua);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
 
-@media(max-height:700px){.panggung{min-height:350px}.stiker{font-size:clamp(58px,17vw,80px)}.ket{font-size:17px}}
-@media(max-width:350px){.step input{width:46px}.step button{width:44px;height:44px}.rasa .nm{gap:8px}.tot strong{font-size:30px}.salin{padding:0 14px}.cepat button{font-size:15px;padding:0 4px}.paket .n{font-size:42px}.paket label{padding:12px 9px}.paket .h{font-size:16px}.utama{padding:0 16px}.utama small{font-size:16px}.cta{padding:0 16px}}
-@media(min-width:800px){
-  .isi-hero{min-height:min(100svh,780px);padding-inline:40px}
-  .stiker{font-size:clamp(110px,13vw,160px);top:64px}
-  .gulung{--d:min(58vw,86svh,660px);left:auto;right:-30px;bottom:-90px}
-  .maskot{width:190px;right:-10px;top:70px;bottom:auto}
-  .label{display:none}
-  .bawah{width:420px;padding-bottom:30px}
-  dialog{margin:auto}.lembar{border-radius:30px}
+@media(max-width:350px){.logo{width:64px;right:10px}.judul{left:14px;font-size:40px}.untung{font-size:15px}.paket{gap:6px}.paket label{height:70px}.paket .puff{font-size:26px}.paket b{font-size:15px}.cta{font-size:18px;padding:0 14px}.qty button{width:36px}.total .puff{font-size:34px}.lembar{padding-inline:14px}.bar{padding-inline:14px}}
+@media(min-width:900px){
+  .app{display:grid;grid-template-columns:1fr 480px;grid-template-rows:1fr auto auto 1fr}
+  .app .panggung{grid-column:1;grid-row:1/5;height:100vh;position:sticky;top:0}
+  .lembar{margin:0;border-radius:0;padding:36px 36px 20px;grid-column:2;grid-row:2}
+  .bar{padding:14px 36px 32px;grid-column:2;grid-row:3}
+  .judul{font-size:clamp(80px,8.5vw,128px);left:44px;top:44px}
+  .app:not([data-l="1"]) :is(.judul,.maskot){display:block}
+  .app:not([data-l="1"]) .judul{left:100px}
+  .logo{width:120px;right:30px;top:26px}
+  .app .area,.app:not([data-l="1"]) .area{inset:270px 60px 40px}
+  .maskot{width:130px;right:30px;bottom:24px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg hidden><defs>
+<symbol id="truk" viewBox="0 0 24 24"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></symbol>
+<symbol id="toko" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-5h4v5"/></symbol>
+<symbol id="ik-balik" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="maju" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="salin" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 1"/></symbol>
+<symbol id="unduh" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="cek" viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 20l1.5-4.5A8 8 0 1 1 9 19z"/></symbol>
+<symbol id="foto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol>
+</defs></svg>
 
-<header class="hero" id="hero" data-rasa="kebu">
-  <div class="isi-hero">
-    <div class="atas">
-      <img src="assets/logo.webp" alt="Roll It Love It" width="479" height="223">
-      <a href="https://www.tiktok.com/@gulnusantara" target="_blank" rel="noopener">TikTok kami</a>
-    </div>
-    <div class="panggung" id="panggung">
-      <h1 class="stiker" aria-live="polite"><span id="j1" data-t="keju">keju</span><span data-t="cilembu">cilembu</span></h1>
-      <div class="gulung" id="gulung">
-        <div class="putar on" data-r="kebu"><img src="assets/kebu.webp" width="900" height="900" alt="Roti gulung keju Cilembu dengan cream cheese dan caramel crumble"></div>
-        <div class="putar kanan" data-r="kobu"><img src="assets/kobu.webp" width="900" height="900" alt="Roti gulung kopi Cilembu dengan mocha cream dan caramel crumble"></div>
+<div class="app" id="app" data-l="1">
+  <header class="panggung" id="panggung">
+    <div class="krim" aria-hidden="true"><svg viewBox="0 0 1440 110"><path d="M-20 -2V20V41A17 17 0 0 0 14 41V20A8 8 0 0 1 30 20V23A11 11 0 0 0 52 23V23A11 11 0 0 1 74 23V70A22 22 0 0 0 118 70V21A9 9 0 0 1 136 21V33A13 13 0 0 0 162 33V25A13 13 0 0 1 188 25V55A15 15 0 0 0 218 55V20A8 8 0 0 1 234 20V20A10 10 0 0 0 254 20V27A15 15 0 0 1 284 27V80A24 24 0 0 0 332 80V22A10 10 0 0 1 352 22V40A12 12 0 0 0 376 40V24A12 12 0 0 1 400 24V20A18 18 0 0 0 436 20V21A9 9 0 0 1 454 21V64A14 14 0 0 0 482 64V23A11 11 0 0 1 504 23V41A17 17 0 0 0 538 41V20A8 8 0 0 1 554 20V23A11 11 0 0 0 576 23V23A11 11 0 0 1 598 23V70A22 22 0 0 0 642 70V21A9 9 0 0 1 660 21V33A13 13 0 0 0 686 33V25A13 13 0 0 1 712 25V55A15 15 0 0 0 742 55V20A8 8 0 0 1 758 20V20A10 10 0 0 0 778 20V27A15 15 0 0 1 808 27V80A24 24 0 0 0 856 80V22A10 10 0 0 1 876 22V40A12 12 0 0 0 900 40V24A12 12 0 0 1 924 24V20A18 18 0 0 0 960 20V21A9 9 0 0 1 978 21V64A14 14 0 0 0 1006 64V23A11 11 0 0 1 1028 23V41A17 17 0 0 0 1062 41V20A8 8 0 0 1 1078 20V23A11 11 0 0 0 1100 23V23A11 11 0 0 1 1122 23V70A22 22 0 0 0 1166 70V21A9 9 0 0 1 1184 21V33A13 13 0 0 0 1210 33V25A13 13 0 0 1 1236 25V55A15 15 0 0 0 1266 55V20A8 8 0 0 1 1282 20V20A10 10 0 0 0 1302 20V27A15 15 0 0 1 1332 27V80A24 24 0 0 0 1380 80V22A10 10 0 0 1 1400 22V40A12 12 0 0 0 1424 40V24A12 12 0 0 1 1448 24V20A18 18 0 0 0 1484 20V21A9 9 0 0 1 1502 21V-2Z"/></svg></div>
+    <button type="button" class="balik" id="balik" aria-label="Kembali" hidden><svg class="ik"><use href="#ik-balik"/></svg></button>
+    <h1 class="judul puff"><span id="j1"></span><span data-t="cilembu">cilembu</span></h1>
+    <img class="logo" src="assets/logo.webp" alt="Roll It Love It" width="479" height="223">
+    <div class="area" id="area" role="group" aria-label="Isi box"></div>
+    <img class="maskot" id="maskot" src="assets/maskot-kobu.webp" alt="" width="480" height="426">
+  </header>
+
+  <main class="lembar" id="lembar">
+    <section class="langkah" data-s="1" aria-label="Pilih paket dan rasa">
+      <fieldset class="paket" id="paket"><legend class="sr">Isi berapa roti</legend></fieldset>
+      <div id="untung"></div>
+      <div class="porsi puff" aria-hidden="true"><span id="n-keju"></span><span id="n-kopi"></span></div>
+      <div class="geser" id="geser"><img id="jempol" src="assets/kebu-s.webp" alt=""><input type="range" id="range" min="0" step="1" aria-label="Jumlah keju, sisanya kopi"></div>
+    </section>
+
+    <section class="langkah" data-s="2" hidden aria-labelledby="h2">
+      <h2 class="puff" id="h2" tabindex="-1">Antar ke mana?</h2>
+      <fieldset class="pilih" id="f-ambil"><legend class="sr">Cara terima</legend>
+        <label><input type="radio" name="ambil" value="ambil"><svg class="ik"><use href="#toko"/></svg><b>Ambil</b><span>Kantin Sapta</span></label>
+        <label><input type="radio" name="ambil" value="antar"><svg class="ik"><use href="#truk"/></svg><b>Antar</b><span id="k-antar"></span></label>
+      </fieldset><p class="galat" id="e-ambil"></p>
+      <div id="b-antar">
+        <fieldset class="pilih" id="f-area"><legend class="sr">Area</legend>
+          <label><input type="radio" name="area" value="ya"><b>Dramaga</b><span>Gratis</span></label>
+          <label><input type="radio" name="area" value="tidak"><b>Luar Dramaga</b><span>Rp5.000</span></label>
+        </fieldset><p class="galat" id="e-area"></p>
+        <label class="kolom"><span>Alamat (maks. 5 km dari IPB)</span><textarea id="alamat" rows="1" autocomplete="street-address" placeholder="Kos, jalan, patokan"></textarea></label><p class="galat" id="e-alamat"></p>
       </div>
-      <img class="maskot" id="maskot" src="assets/maskot-kebu.webp" alt="" width="480" height="426">
-      <div class="label puff l1" aria-hidden="true"><b data-t="caramel
-crumble">caramel
-crumble</b><i style="--w:58px;--r:14deg"></i></div>
-      <div class="label puff l2" aria-hidden="true"><b id="krim" data-t="cream
-cheese">cream
-cheese</b><i style="--w:62px"></i></div>
-      <div class="label puff l3" aria-hidden="true"><b data-t="pasta ubi
-cilembu">pasta ubi
-cilembu</b><i style="--w:56px;--r:-16deg"></i></div>
-    </div>
-    <div class="bawah">
-      <p class="ket" id="ket">Roti empuk isi pasta ubi Cilembu, disiram cream cheese, ditabur caramel crumble.</p>
-      <div class="pilih-rasa" role="group" aria-label="Lihat varian">
-        <button type="button" data-lihat="kebu" aria-pressed="true"><img src="assets/kebu-s.webp" alt="">Keju</button>
-        <button type="button" data-lihat="kobu" aria-pressed="false"><img src="assets/kobu-s.webp" alt="">Kopi</button>
-      </div>
-      <a class="utama" id="mulai" href="#pesan">Pesan sekarang <small>Rp13.000/pcs</small></a>
-    </div>
+      <label class="kolom"><span>Nama</span><input id="nama" autocomplete="name" enterkeyhint="next"></label><p class="galat" id="e-nama"></p>
+      <label class="kolom"><span>WhatsApp</span><input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812…"></label><p class="galat" id="e-wa"></p>
+      <label class="kolom" id="b-ig"><span>Instagram, biar di-follow semua staff</span><input id="ig" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@kamu"></label>
+    </section>
+
+    <section class="langkah" data-s="3" hidden aria-label="Bayar">
+      <div class="total"><div><div class="puff" id="t-total" tabindex="-1"></div><p id="t-rinci"></p></div><button type="button" class="bulat" id="c-total"><svg class="ik"><use href="#salin"/></svg>Salin</button></div>
+      <div class="tab" role="tablist" aria-label="Metode bayar"><button type="button" role="tab" id="tab-q" aria-controls="p-q" data-b="QRIS">QRIS</button><button type="button" role="tab" id="tab-s" aria-controls="p-s" data-b="SeaBank">SeaBank</button></div>
+      <div class="kartu qr" id="p-q" role="tabpanel" aria-labelledby="tab-q"><img class="kode" src="assets/qris-kode.png" width="828" height="828" alt="Kode QRIS"><b>Muhammad Arrayan Akbar, D</b><small>NMID ID1026596979645</small><button type="button" class="bulat" id="u-qr"><svg class="ik"><use href="#unduh"/></svg>Simpan QR</button></div>
+      <div class="kartu sea" id="p-s" role="tabpanel" aria-labelledby="tab-s"><div class="no">901651928456</div><b>Muhammad Taqiyyuddin Fairuz</b><button type="button" class="bulat" id="c-rek"><svg class="ik"><use href="#salin"/></svg>Salin rekening</button></div>
+      <p class="galat" id="e-file" style="margin:12px 0 0;text-align:center"></p>
+      <input type="file" id="file" accept="image/*,application/pdf" hidden>
+    </section>
+
+    <section class="langkah akhir" data-s="4" hidden>
+      <img src="assets/maskot-kobu.webp" alt="" width="480" height="426">
+      <h2 class="puff" id="h4" tabindex="-1">Dikit lagi!</h2>
+      <button type="button" class="tugas" id="k-wa"><svg class="ik"><use href="#chat"/></svg>Kirim pesanan<svg class="ik panah"><use href="#maju"/></svg><svg class="ik cek"><use href="#cek"/></svg></button>
+      <button type="button" class="tugas" id="k-foto"><svg class="ik"><use href="#foto"/></svg>Kirim bukti bayar<svg class="ik panah"><use href="#maju"/></svg><svg class="ik cek"><use href="#cek"/></svg></button>
+      <p class="catat" id="catat"></p>
+      <div class="tautan"><button type="button" id="ulang">Pesan lagi</button><a href="https://www.tiktok.com/@gulnusantara" target="_blank" rel="noopener">TikTok</a></div>
+    </section>
+  </main>
+
+  <div class="bar" id="bar">
+    <div class="qty" id="qty" role="group" aria-label="Jumlah"><button type="button" id="q-" aria-label="Kurangi">−</button><output id="q" aria-live="polite"></output><button type="button" id="q+" aria-label="Tambah">+</button></div>
+    <button type="button" class="thumb" id="thumb" aria-label="Ganti bukti bayar" hidden></button>
+    <button type="button" class="cta" id="cta"><span id="c1"></span><span id="c2"></span></button>
   </div>
-</header>
-<svg class="leleh" viewBox="0 0 1440 110" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-20 -2V20V41A17 17 0 0 0 14 41V20A8 8 0 0 1 30 20V23A11 11 0 0 0 52 23V23A11 11 0 0 1 74 23V70A22 22 0 0 0 118 70V21A9 9 0 0 1 136 21V33A13 13 0 0 0 162 33V25A13 13 0 0 1 188 25V55A15 15 0 0 0 218 55V20A8 8 0 0 1 234 20V20A10 10 0 0 0 254 20V27A15 15 0 0 1 284 27V80A24 24 0 0 0 332 80V22A10 10 0 0 1 352 22V40A12 12 0 0 0 376 40V24A12 12 0 0 1 400 24V20A18 18 0 0 0 436 20V21A9 9 0 0 1 454 21V64A14 14 0 0 0 482 64V23A11 11 0 0 1 504 23V41A17 17 0 0 0 538 41V20A8 8 0 0 1 554 20V23A11 11 0 0 0 576 23V23A11 11 0 0 1 598 23V70A22 22 0 0 0 642 70V21A9 9 0 0 1 660 21V33A13 13 0 0 0 686 33V25A13 13 0 0 1 712 25V55A15 15 0 0 0 742 55V20A8 8 0 0 1 758 20V20A10 10 0 0 0 778 20V27A15 15 0 0 1 808 27V80A24 24 0 0 0 856 80V22A10 10 0 0 1 876 22V40A12 12 0 0 0 900 40V24A12 12 0 0 1 924 24V20A18 18 0 0 0 960 20V21A9 9 0 0 1 978 21V64A14 14 0 0 0 1006 64V23A11 11 0 0 1 1028 23V41A17 17 0 0 0 1062 41V20A8 8 0 0 1 1078 20V23A11 11 0 0 0 1100 23V23A11 11 0 0 1 1122 23V70A22 22 0 0 0 1166 70V21A9 9 0 0 1 1184 21V33A13 13 0 0 0 1210 33V25A13 13 0 0 1 1236 25V55A15 15 0 0 0 1266 55V20A8 8 0 0 1 1282 20V20A10 10 0 0 0 1302 20V27A15 15 0 0 1 1332 27V80A24 24 0 0 0 1380 80V22A10 10 0 0 1 1400 22V40A12 12 0 0 0 1424 40V24A12 12 0 0 1 1448 24V20A18 18 0 0 0 1484 20V21A9 9 0 0 1 1502 21V-2Z"/></svg>
-
-<main>
-<section id="pesan" aria-labelledby="h-paket">
-  <h2 id="h-paket">Mau berapa?</h2>
-  <p class="sub">Beli paket lebih hemat dari harga satuan.</p>
-  <fieldset><legend class="sr">Pilih paket</legend><div class="paket" id="paket"></div></fieldset>
-  <div class="baris jumlah">
-    <div><h3 id="l-jml">Jumlah</h3><p id="info-jml"></p></div>
-    <div class="step" role="group" aria-labelledby="l-jml"><button type="button" data-q="-1" aria-label="Kurangi jumlah">−</button><input id="qty" type="number" inputmode="numeric" min="1" max="99" aria-labelledby="l-jml"><button type="button" data-q="1" aria-label="Tambah jumlah">+</button></div>
-  </div>
-  <button type="button" class="saran" id="saran" hidden></button>
-</section>
-
-<section aria-labelledby="h-rasa">
-  <h2 id="h-rasa">Isi kotaknya</h2>
-  <p class="sub" id="sub-rasa"></p>
-  <div class="nampan" id="nampan"></div>
-  <div class="cepat"><button type="button" data-mix="kebu">Semua keju</button><button type="button" data-mix="campur" id="b-campur">Campur</button><button type="button" data-mix="kobu">Semua kopi</button></div>
-  <div class="baris rasa"><div class="nm"><img src="assets/kebu-s.webp" alt=""><span>Keju ubi<small>Kebu</small></span></div>
-    <div class="step" role="group" aria-label="Jumlah Kebu"><button type="button" data-k="-1" aria-label="Kurangi Kebu">−</button><input id="n-kebu" type="number" inputmode="numeric" min="0" aria-label="Jumlah Kebu"><button type="button" data-k="1" aria-label="Tambah Kebu">+</button></div></div>
-  <div class="baris rasa"><div class="nm"><img src="assets/kobu-s.webp" alt=""><span>Kopi ubi<small>Kobu</small></span></div>
-    <div class="step" role="group" aria-label="Jumlah Kobu"><button type="button" data-k="1" data-balik aria-label="Kurangi Kobu">−</button><input id="n-kobu" type="number" inputmode="numeric" min="0" aria-label="Jumlah Kobu"><button type="button" data-k="-1" data-balik aria-label="Tambah Kobu">+</button></div></div>
-</section>
-
-<section id="data" aria-labelledby="h-data">
-  <h2 id="h-data">Buat siapa nih?</h2>
-  <div class="isian"><label class="lbl" for="nama">Nama lengkap</label><input id="nama" autocomplete="name" aria-describedby="e-nama"><p class="galat" id="e-nama"></p></div>
-  <div class="isian"><label class="lbl" for="wa">Nomor WhatsApp aktif</label><input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" aria-describedby="e-wa"><p class="galat" id="e-wa"></p></div>
-  <div class="isian"><label class="lbl" for="ig">Instagram <span id="ket-ig">(opsional)</span></label><input id="ig" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@username"></div>
-  <fieldset class="isian" id="f-ambil" aria-describedby="e-ambil"><legend>Ambil atau diantar?</legend>
-    <div class="opsi">
-      <label><input type="radio" name="ambil" value="ambil"><b>Ambil sendiri</b><small>Di Kantin Sapta, gratis</small></label>
-      <label><input type="radio" name="ambil" value="antar"><b>Diantar</b><small id="ket-antar"></small></label>
-    </div><p class="galat" id="e-ambil"></p></fieldset>
-  <div id="blok-antar" hidden>
-    <div class="isian"><label class="lbl" for="alamat">Alamat pengantaran</label><textarea id="alamat" autocomplete="street-address" placeholder="Nama kos, jalan, patokan" aria-describedby="e-alamat"></textarea><p class="galat" id="e-alamat"></p></div>
-    <fieldset class="isian" aria-describedby="e-area"><legend>Alamatnya di area Dramaga?</legend>
-      <div class="opsi dua"><label><input type="radio" name="area" value="ya"><b>Iya</b></label><label><input type="radio" name="area" value="tidak"><b>Bukan</b></label></div><p class="galat" id="e-area"></p></fieldset>
-  </div>
-</section>
-
-<section id="bayar" aria-labelledby="h-bayar">
-  <h2 id="h-bayar">Bayar dulu, baru ngemil</h2>
-  <div class="rinci" id="rinci"></div>
-  <fieldset><legend>Bayar pakai</legend>
-    <div class="opsi dua"><label><input type="radio" name="bayar" value="QRIS"><b>QRIS</b></label><label><input type="radio" name="bayar" value="SeaBank"><b>SeaBank</b></label></div></fieldset>
-  <div class="panel" id="p-qris"><img src="assets/qris-rollit.png" width="960" height="1180" alt="Kode QRIS atas nama Muhammad Arrayan Akbar, D, NMID ID1026596979645">
-    <p>Simpan gambarnya, buka e-wallet atau <span style="white-space:nowrap">m-banking</span>, lalu pilih dari galeri. Ketik nominal sesuai total.</p>
-    <a class="salin" href="assets/qris-rollit.png" download="QRIS Roll It Love It.png">Simpan QRIS</a></div>
-  <div class="panel rek" id="p-sea" hidden><span>SeaBank</span><div class="no">901651928456</div><div>a.n. Muhammad Taqiyyuddin Fairuz</div><p></p><button type="button" class="salin" data-salin="901651928456" data-nama="Nomor rekening">Salin nomor rekening</button></div>
-  <div class="isian"><span class="lbl">Bukti pembayaran</span>
-    <label class="bukti" id="bukti"><input type="file" id="file" accept="image/*,application/pdf" aria-describedby="e-file"><img id="prev" alt="" hidden><span><b id="nm-file">Pilih screenshot bukti bayar</b><small id="ket-file">Gambar atau PDF, maksimal 10 MB</small></span></label>
-    <p class="galat" id="e-file"></p></div>
-</section>
-</main>
-
-<div class="bar sembunyi" id="bar"><div><div aria-live="polite"><strong class="t" id="total"></strong><small id="bar-ket"></small></div><button type="button" class="cta" id="cta"></button></div></div>
-
-<dialog id="dlg" aria-labelledby="h-dlg"><div class="lembar">
-  <button type="button" class="tutup" id="tutup" aria-label="Tutup">×</button>
-  <img class="mk" src="assets/maskot-kobu.webp" alt=""><h2 id="h-dlg">Tinggal kirim!</h2>
-  <p id="ket-kirim"></p>
-  <pre id="ringkas" tabindex="0" aria-label="Ringkasan pesanan"></pre>
-  <div class="kirim"><a class="salin" id="k-wa" target="_blank" rel="noopener">Kirim pesanan ke WhatsApp</a>
-    <button type="button" class="salin alt" id="k-foto">Kirim foto bukti</button>
-    <p id="k-manual" hidden>Jangan lupa lampirkan foto bukti bayar di chat yang sama.</p>
-    <button type="button" class="salin alt" id="k-salin">Salin teks pesanan</button></div>
-  <button type="button" class="ulang" id="ulang">Buat pesanan baru</button>
-</div></dialog>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 /* ====== PENGATURAN TOKO ======
-   Isi nomor WhatsApp admin (format 628..., tanpa + atau spasi) supaya pesanan
-   langsung masuk ke chat itu. Kalau kosong, pembeli memilih chat admin sendiri. */
+   ADMIN_WA: nomor admin, format 628... tanpa + atau spasi.
+   Kalau kosong, pembeli memilih sendiri chat tujuannya. */
 const ADMIN_WA = "";
-const ONGKIR = 5000;
+const ONGKIR = 5000, SATUAN = 13000;
 const PAKET = [
-  {id:"satuan",pcs:1, harga:13000, nama:"Satuan"},
-  {id:"p3",    pcs:3, harga:37000, nama:"Paket 3 pcs"},
-  {id:"p5",    pcs:5, harga:63000, nama:"Paket 5 pcs",  gratis:true},
-  {id:"p7",    pcs:7, harga:87000, nama:"Paket 7 pcs",  gratis:true},
-  {id:"p25",   pcs:25,harga:320000,nama:"Paket 25 pcs", gratis:true, ig:true}
+  {pcs:1,  harga:13000},
+  {pcs:3,  harga:37000},
+  {pcs:5,  harga:63000,  gratis:true},
+  {pcs:7,  harga:87000,  gratis:true},
+  {pcs:25, harga:320000, gratis:true, ig:true}
 ];
 
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const $=i=>document.getElementById(i), $$=s=>[...document.querySelectorAll(s)];
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
-const KUNCI="rollit-draf";
-const awal=()=>({paket:"p3",qty:1,isi:[1,0,1],nama:"",wa:"",ig:"",ambil:"",alamat:"",area:"",bayar:"QRIS"});
-let S=awal(), bukti=null, urlPrev=null;
-try{const d=JSON.parse(localStorage.getItem(KUNCI));if(d&&PAKET.some(p=>p.id===d.paket)&&Array.isArray(d.isi))S={...S,...d}}catch(e){}
+const ikon=(n)=>`<svg class="ik" aria-hidden="true"><use href="#${n}"/></svg>`;
+
+const KUNCI="rollit-2", awal=()=>({pcs:3,qty:1,isi:[1,0,1],nama:"",wa:"",ig:"",ambil:"",alamat:"",area:"",bayar:"QRIS"});
+let S=awal(),L=1,bukti=null,url=null;
+try{const d=JSON.parse(localStorage.getItem(KUNCI));if(d&&PAKET.some(p=>p.pcs===d.pcs)&&Array.isArray(d.isi)&&d.qty>0)S={...S,...d}}catch(e){}
 const simpan=()=>{try{localStorage.setItem(KUNCI,JSON.stringify(S))}catch(e){}};
 
-/* ---------- hero ---------- */
-const RASA={kebu:{j:"keju",krim:"cream\ncheese",ket:"Roti empuk isi pasta ubi Cilembu, disiram cream cheese, ditabur caramel crumble.",w:"#7EA5E8"},
-            kobu:{j:"kopi",krim:"mocha\ncream",ket:"Roti empuk isi pasta ubi Cilembu, disiram mocha cream, ditabur caramel crumble.",w:"#5B372B"}};
-let lihat="kebu";
-function ganti(r){
-  if(r===lihat)return; lihat=r;
-  const d=RASA[r]; $("#hero").dataset.rasa=r;
-  for(const [el,t] of [[$("#j1"),d.j],[$("#krim"),d.krim]]){el.textContent=t;el.dataset.t=t}
-  $("#ket").textContent=d.ket; $("#maskot").src=`assets/maskot-${r}.webp`;
-  $("meta[name=theme-color]").content=d.w;
-  $$(".putar").forEach(p=>p.className="putar "+(p.dataset.r===r?"on":p.dataset.r==="kebu"?"kiri":"kanan"));
-  $$("[data-lihat]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lihat===r));
+function H(){
+  const p=PAKET.find(p=>p.pcs===S.pcs),n=p.pcs*S.qty,sub=p.harga*S.qty,antar=S.ambil==="antar";
+  const gratis=antar&&!!p.gratis&&S.area==="ya",ongkir=antar&&!gratis?ONGKIR:0,keju=S.isi.filter(Boolean).length;
+  return{p,n,sub,antar,gratis,ongkir,total:sub+ongkir,keju,kopi:S.isi.length-keju};
 }
-$$("[data-lihat]").forEach(b=>b.onclick=()=>ganti(b.dataset.lihat));
-let x0=null;const pg=$("#panggung");
-pg.addEventListener("pointerdown",e=>x0=e.clientX);
-addEventListener("pointerup",e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40)ganti(e.clientX<x0?"kobu":"kebu");x0=null});
-addEventListener("pointercancel",()=>x0=null);
-pg.addEventListener("dragstart",e=>e.preventDefault());
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
-  let t=false;addEventListener("scroll",()=>{if(!t){t=true;requestAnimationFrame(()=>{if(scrollY<1000)$("#gulung").style.setProperty("--scroll",scrollY*.12+"deg");t=false})}},{passive:true});
-}
-new IntersectionObserver(([e])=>$("#bar").classList.toggle("sembunyi",e.isIntersecting||e.boundingClientRect.top>0)).observe($("#mulai"));
-
-/* ---------- hitungan ---------- */
-const pk=()=>PAKET.find(p=>p.id===S.paket);
-function hitung(){
-  const p=pk(),pcs=p.pcs*S.qty,sub=p.harga*S.qty;
-  const gratis=S.ambil==="antar"&&!!p.gratis&&S.area==="ya";
-  const ongkir=S.ambil==="antar"&&!gratis?ONGKIR:0;
-  const kebu=S.isi.filter(Boolean).length;
-  return {p,pcs,sub,gratis,ongkir,total:sub+ongkir,kebu,kobu:S.isi.length-kebu};
-}
-function pasIsi(){ // isi kotak selalu sama dengan jumlah pcs
-  const n=pk().pcs*S.qty, kosong=S.isi.length, c=S.isi.filter(Boolean).length;
-  const semua=kosong>1&&(c===0||c===kosong)?(c?1:0):null;
+function pasIsi(){
+  const n=S.pcs*S.qty,l=S.isi.length,k=S.isi.filter(Boolean).length,semua=l>1&&(k===0||k===l)?+!!k:null;
   while(S.isi.length<n)S.isi.push(semua??(S.isi.length%2?0:1));
   S.isi.length=n;
 }
-function setKebu(k){
-  k=Math.max(0,Math.min(S.isi.length,k||0));let c=S.isi.filter(Boolean).length;
-  for(let i=S.isi.length-1;i>=0&&c!==k;i--){if(c<k&&!S.isi[i]){S.isi[i]=1;c++}else if(c>k&&S.isi[i]){S.isi[i]=0;c--}}
+function setKeju(k){
+  k=Math.max(0,Math.min(S.isi.length,k));let c=S.isi.filter(Boolean).length;
+  for(let i=S.isi.length-1;i>=0&&c!==k;i--)if(c<k&&!S.isi[i]){S.isi[i]=1;c++}else if(c>k&&S.isi[i]){S.isi[i]=0;c--}
 }
+
+/* ---------- roti di panggung ---------- */
+const MAKS=50;
+function susun(){
+  const A=$("area"),W=A.clientWidth,T=A.clientHeight,n=Math.min(S.isi.length,MAKS);
+  let best={s:0};
+  for(let c=1;c<=n;c++){const r=Math.ceil(n/c),s=Math.min(W/c,T/(1+(r-1)*.9));if(s>best.s)best={s,r}}
+  const{s,r}=best,dasar=Math.floor(n/r),sisa=n%r,tinggi=s*(1+(r-1)*.9),out=[];
+  for(let b=0;b<r;b++){const m=dasar+(b>=r-sisa?1:0);for(let k=0;k<m;k++)out.push([(W-m*s)/2+k*s,(T-tinggi)/2+b*s*.9])}
+  return{s,out};
+}
+function roti(){
+  const A=$("area"),{s,out}=susun(),ada=[...A.querySelectorAll(".roti:not(.luar)")],n=out.length,h=H();
+  ada.slice(n).forEach(b=>{b.classList.add("luar");b.tabIndex=-1;setTimeout(()=>b.remove(),650)});
+  out.forEach(([x,y],i)=>{
+    let b=ada[i],baru=!b;
+    const r=(S.isi.length>MAKS?i<Math.round(h.keju/h.n*n):S.isi[i])?"kebu":"kobu";
+    if(baru){b=document.createElement("button");b.type="button";b.className="roti masuk";b.style.setProperty("--r",i*67%360+"deg");b.append(new Image());b.firstChild.alt="";
+      b.onclick=()=>{if(S.isi.length>MAKS)return;S.isi[i]=S.isi[i]?0:1;goyang();gambar()};A.append(b)}
+    b.style.setProperty("--s",s+"px");b.style.setProperty("--x",x+"px");b.style.setProperty("--y",y+"px");
+    const src=`assets/${r}${s>105?"":"-s"}.webp`;
+    if(b.dataset.src!==src){const ganti=b.dataset.r&&b.dataset.r!==r;b.dataset.src=src;b.dataset.r=r;b.firstChild.src=src;if(ganti){b.classList.remove("putar");void b.offsetWidth;b.classList.add("putar")}}
+    b.tabIndex=L===1&&S.isi.length<=MAKS?0:-1;
+    b.setAttribute("aria-label",`Roti ${i+1} ${r==="kebu"?"keju":"kopi"}, ganti rasa`);
+    if(baru){void b.offsetWidth;b.classList.remove("masuk")}
+  });
+  const f=h.kopi/h.n,T=$("panggung").clientHeight;
+  $("panggung").style.setProperty("--turun",f===0?"0px":f===1?T+130+"px":120+T*f*.8+"px");
+}
+function goyang(){const m=$("maskot");m.classList.remove("goyang");void m.offsetWidth;m.classList.add("goyang")}
 
 /* ---------- tampilan ---------- */
-$("#paket").innerHTML=PAKET.map(p=>{
-  const hemat=13000*p.pcs-p.harga, lebar=p.id==="satuan"||p.id==="p25";
-  const ket=p.id==="satuan"?"Cobain dulu satu":p.ig?"Gratis ongkir Dramaga, dan IG kamu di-follow semua staff kami":p.gratis?"Gratis ongkir Dramaga":"Hemat "+rp(hemat);
-  return `<label class="${lebar?"lebar":""}"><input type="radio" name="paket" value="${p.id}" aria-label="${p.nama}, ${rp(p.harga)}. ${ket}"><span class="n puff">${p.pcs}</span>${lebar?`<span><span class="h">${rp(p.harga)}</span><br><span class="p">${ket}</span></span>`:`<span class="h">${rp(p.harga)}</span><span class="p">${ket}</span>`}</label>`}).join("");
-
-function nampan(){
-  const n=S.isi.length,el=$("#nampan"),f=document.activeElement?.dataset?.i;
-  el.hidden=n>50; if(n>50){el.replaceChildren();return}
-  const s=n===1?"52%":n<=3?"30%":n<=5?"29%":n<=8?"22%":n<=16?"22%":n<=25?"17.2%":"14.2%";
-  el.style.setProperty("--s",s);el.style.setProperty("--g",n<=5?"10px":n<=16?"8px":n<=25?"6px":"4px");
-  while(el.children.length>n)el.lastChild.remove();
-  for(let i=0;i<n;i++){
-    let b=el.children[i];const r=S.isi[i]?"kebu":"kobu";
-    if(!b){b=document.createElement("button");b.type="button";b.dataset.i=i;b.append(new Image());b.firstChild.alt="";el.append(b)}
-    if(b.dataset.r!==r){b.dataset.r=r;b.firstChild.src=`assets/${r}${n===1?"":"-s"}.webp`;b.classList.remove("baru");void b.offsetWidth;b.classList.add("baru")}
-    b.setAttribute("aria-label",`Roti ${i+1}: ${r==="kebu"?"keju":"kopi"}. Ketuk untuk ganti rasa`);
-  }
-}
-const val=(el,v)=>{if(document.activeElement!==el||el.type!=="number")el.value=v};
-function gambar(paksa){
-  pasIsi();const h=hitung();
-  $$("[name=paket]").forEach(i=>i.checked=i.value===S.paket);
-  const set=(s,v)=>paksa?$(s).value=v:val($(s),v);
-  set("#qty",S.qty);set("#n-kebu",h.kebu);set("#n-kobu",h.kobu);
-  $("[data-q='-1']").disabled=S.qty<=1;$("[data-q='1']").disabled=S.qty>=99;
-  $("#info-jml").textContent=S.paket==="satuan"?"Berapa pcs":`${S.qty} paket, isi ${h.pcs} pcs`;
-  const lebih=S.paket==="satuan"&&PAKET.find(p=>p.pcs===S.qty&&p.pcs>1);
-  $("#saran").hidden=!lebih;
-  if(lebih){$("#saran").innerHTML=`${S.qty} satuan ${rp(h.sub)}. <u>Ganti ke ${lebih.nama}, hemat ${rp(h.sub-lebih.harga)}</u>`;$("#saran").onclick=()=>{S.paket=lebih.id;S.qty=1;gambar(true)}}
-  $("#sub-rasa").textContent=h.pcs>50?`Bagi ${h.pcs} roti antara keju dan kopi.`:h.pcs===1?"Ketuk rotinya buat ganti rasa.":`${h.pcs} roti siap diatur. Ketuk satu-satu buat ganti rasa.`;
-  $("#b-campur").hidden=h.pcs===1;
-  $$("[data-k]").forEach(b=>b.disabled=+b.dataset.k>0?h.kobu===0:h.kebu===0);
-  nampan();
-  $("#ket-ig").textContent=h.p.ig?"(isi biar di-follow semua staff)":"(opsional)";
-  $("#ket-antar").textContent=h.p.gratis?`Maksimal 5 km dari IPB University. Gratis ke area Dramaga, di luar itu ${rp(ONGKIR)}`:`Maksimal 5 km dari IPB University, ongkir ${rp(ONGKIR)}`;
-  $("#blok-antar").hidden=S.ambil!=="antar";
-  for(const n of ["ambil","area","bayar"])$$(`[name=${n}]`).forEach(i=>i.checked=i.value===S[n]);
-  $("#p-qris").hidden=S.bayar!=="QRIS";$("#p-sea").hidden=S.bayar!=="SeaBank";
-  const br=[[`${S.qty} × ${h.p.nama}`,rp(h.sub)]];
-  if(S.ambil==="antar")br.push(["Ongkir",h.gratis?"Gratis":rp(h.ongkir)]);
-  $("#rinci").innerHTML=br.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join("")+`<div class="tot"><span><span>Total</span><br><strong class="puff">${rp(h.total)}</strong></span><button type="button" class="salin" data-salin="${h.total}" data-nama="Nominal">Salin nominal</button></div>`;
-  $("#total").textContent=rp(h.total);
-  $("#bar-ket").textContent=[h.kebu&&`${h.kebu} keju`,h.kobu&&`${h.kobu} kopi`].filter(Boolean).join(", ");
-  tombol();simpan();
+$("paket").insertAdjacentHTML("beforeend",PAKET.map(p=>`<label><input type="radio" name="paket" value="${p.pcs}" aria-label="${p.pcs} roti ${rp(p.harga)}"><span class="puff">${p.pcs}</span><b>${p.harga/1000}rb</b></label>`).join(""));
+function gambar(){
+  pasIsi();const h=H();
+  $$("[name=paket]").forEach(i=>i.checked=+i.value===S.pcs);
+  const j=h.kopi===0?"keju":h.keju===0?"kopi":"keju+kopi";$("j1").textContent=j;$("j1").dataset.t=j;
+  $("maskot").src=`assets/maskot-${h.kopi?"kobu":"kebu"}.webp`;
+  document.querySelector("meta[name=theme-color]").content=h.kopi?"#5B372B":"#7EA5E8";
+  // satu baris keuntungan
+  const naik=S.pcs===1&&PAKET.find(p=>p.pcs===S.qty&&p.pcs>1),hemat=SATUAN*h.n-h.sub,U=$("untung");
+  if(naik){U.innerHTML=`<button type="button" class="untung">Ambil paket ${naik.pcs}, hemat ${rp(h.sub-naik.harga)}</button>`;U.firstChild.onclick=()=>{S.pcs=naik.pcs;S.qty=1;gambar()}}
+  else U.innerHTML=`<p class="untung">${h.p.ig?ikon("truk")+"Gratis ongkir Dramaga, IG di-follow staff":h.p.gratis?ikon("truk")+"Gratis ongkir Dramaga":hemat?"Hemat "+rp(hemat):"Roti gulung isi ubi Cilembu"}</p>`;
+  $("n-keju").textContent=h.keju+" keju";$("n-kopi").textContent=h.kopi+" kopi";
+  const p=h.keju/h.n;$("geser").style.setProperty("--p",p);$("range").max=h.n;$("range").value=h.keju;
+  $("range").setAttribute("aria-valuetext",`${h.keju} keju, ${h.kopi} kopi`);$("jempol").src=`assets/${p>=.5?"kebu":"kobu"}-s.webp`;
+  $("q").textContent=S.qty;$("q-").disabled=S.qty<=1;$("q+").disabled=S.qty>=40;
+  // data
+  $$("[name=ambil]").forEach(i=>i.checked=i.value===S.ambil);$$("[name=area]").forEach(i=>i.checked=i.value===S.area);
+  $("h2").textContent=h.antar?"Antar ke mana?":"Buat siapa?";
+  $("k-antar").textContent=h.p.gratis?"Dramaga gratis":"+"+rp(ONGKIR);
+  $("b-antar").hidden=!h.antar;$("f-area").hidden=!h.p.gratis;$("b-ig").hidden=!h.p.ig;
+  // bayar
+  $("t-total").textContent=rp(h.total);
+  $("t-rinci").textContent=`${h.n} roti`+(h.antar?h.ongkir?` + ongkir ${rp(h.ongkir)}`:", gratis ongkir":"");
+  $$("[data-b]").forEach(b=>{const on=b.dataset.b===S.bayar;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+  $("p-q").hidden=S.bayar!=="QRIS";$("p-s").hidden=S.bayar!=="SeaBank";
+  // bar
+  $("bar").hidden=L===4;$("qty").hidden=L!==1;$("thumb").hidden=!(L===3&&bukti);
+  $("c1").textContent=L===1?"Pesan":L===2?"Bayar":bukti?"Kirim pesanan":"Upload bukti bayar";
+  $("c2").textContent=L<3?rp(h.total):"";$("c2").hidden=L===3;$("cta").classList.toggle("tengah",L===3);
+  roti();simpan();
 }
 
-/* ---------- validasi ---------- */
-function noWa(v){
-  let d=v.replace(/\D/g,"");
-  if(d.startsWith("0"))d="62"+d.slice(1);else if(d.startsWith("8"))d="62"+d;
-  return /^628\d{7,11}$/.test(d)?d:"";
+/* ---------- langkah ---------- */
+const HASH=["","","#data","#bayar","#kirim"];
+function ke(l,riwayat=true){
+  const maju=l>L;L=l;$("app").dataset.l=l;$("balik").hidden=l===1;
+  $$(".langkah").forEach(s=>{const on=+s.dataset.s===l;s.hidden=!on;s.classList.toggle("maju",on&&maju)});
+  if(riwayat)history.pushState({l},"",HASH[l]||location.pathname+location.search);
+  gambar();scrollTo(0,0);
+  ({2:$("h2"),3:$("t-total"),4:$("h4")})[l]?.focus({preventScroll:true});
 }
-const CEK=[
-  ["nama","#nama",()=>S.nama.trim()?"":"Isi nama lengkap kamu."],
-  ["wa","#wa",()=>noWa(S.wa)?"":S.wa.trim()?"Nomornya belum pas. Contoh: 081234567890.":"Isi nomor WhatsApp yang aktif."],
-  ["ambil","[name=ambil]",()=>S.ambil?"":"Pilih ambil sendiri atau diantar."],
-  ["alamat","#alamat",()=>S.ambil!=="antar"||S.alamat.trim()?"":"Isi alamat pengantaran."],
-  ["area","[name=area]",()=>S.ambil!=="antar"||S.area?"":"Pilih dulu, ini nentuin ongkirnya."],
-  ["file","#file",()=>bukti?"":"Tambahkan bukti pembayaran dulu."]
-];
-function galat(k,sel,msg){$("#e-"+k).textContent=msg;const el=$(sel);if(el.matches("#nama,#wa,#alamat"))el.setAttribute("aria-invalid",!!msg)}
-const kurang=()=>CEK.find(c=>c[2]());
-function tombol(){const k=kurang();$("#cta").textContent=!k?"Kirim pesanan":k[0]==="file"?"Lanjut bayar":"Isi data"}
-const tampak=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight*.55&&r.bottom>innerHeight*.25};
-$("#cta").onclick=()=>{
-  const k=kurang(); if(!k)return bukaKirim();
-  const sec=k[0]==="file"?$("#bayar"):$("#data");
-  if(!tampak(sec))return sec.scrollIntoView();
-  CEK.forEach(c=>{if((c[0]==="file")===(k[0]==="file"))galat(c[0],c[1],c[2]())});
-  const el=$(k[1]);el.focus({preventScroll:true});(el.closest(".isian")||el).scrollIntoView({block:"center"});
+addEventListener("popstate",()=>{const l=Math.max(1,HASH.indexOf(location.hash||"-"));ke(l===4&&!bukti?3:l,false)});
+$("balik").onclick=()=>history.state?.l>1?history.back():ke(Math.max(1,L-1));
+
+function noWa(v){let d=v.replace(/\D/g,"");if(d.startsWith("0"))d="62"+d.slice(1);else if(d.startsWith("8"))d="62"+d;return/^628\d{7,11}$/.test(d)?d:""}
+const CEK={
+  ambil:()=>S.ambil?"":"Pilih satu",
+  area:()=>S.ambil!=="antar"||!H().p.gratis||S.area?"":"Pilih satu",
+  alamat:()=>S.ambil!=="antar"||S.alamat.trim()?"":"Isi alamat",
+  nama:()=>S.nama.trim()?"":"Isi nama",
+  wa:()=>noWa(S.wa)?"":S.wa.trim()?"Cek lagi nomornya":"Isi nomor WhatsApp"
 };
-function bersih(k){const c=CEK.find(c=>c[0]===k);if(c&&$("#e-"+k).textContent)galat(k,c[1],c[2]())}
+function galat(k,m){
+  $("e-"+k).textContent=m;const f=$("f-"+k);
+  if(f)f.classList.toggle("salah",!!m);else{const i=$(k);i.closest(".kolom").classList.toggle("salah",!!m);i.setAttribute("aria-invalid",!!m);i.setAttribute("aria-describedby","e-"+k)}
+}
+const sah=()=>!Object.values(CEK).some(f=>f());
+$("cta").onclick=()=>{
+  if(L===1)return ke(2);
+  if(L===2){
+    let a=null;for(const k in CEK){const m=CEK[k]();galat(k,m);if(m&&!a)a=k}
+    if(!a)return ke(3);
+    const el=$("f-"+a)||$(a);(el.querySelector?.("input")||el).focus({preventScroll:true});return el.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  if(!bukti)return $("file").click();
+  bukaWa();ke(4);
+};
 
-/* ---------- kejadian ---------- */
+/* ---------- interaksi ---------- */
+$("q-").onclick=()=>{S.qty=Math.max(1,S.qty-1);gambar()};
+$("q+").onclick=()=>{S.qty=Math.min(40,S.qty+1);gambar()};
+const G=$("geser");let tarik=false;
+const posisi=e=>{const r=G.getBoundingClientRect();setKeju(Math.round(Math.max(0,Math.min(1,(e.clientX-r.left-32)/(r.width-64)))*S.isi.length));gambar()};
+G.addEventListener("pointerdown",e=>{tarik=true;try{G.setPointerCapture(e.pointerId)}catch(_){}posisi(e)});
+G.addEventListener("pointermove",e=>tarik&&posisi(e));
+for(const t of["pointerup","pointercancel"])G.addEventListener(t,()=>tarik=false);
+$("range").oninput=e=>{setKeju(+e.target.value);gambar()};
 document.addEventListener("change",e=>{
   const t=e.target;
-  if(t.name==="paket"){S.paket=t.value;S.qty=1;gambar(true)}
-  else if(["ambil","area","bayar"].includes(t.name)){S[t.name]=t.value;gambar();bersih(t.name)}
-  else if(t.id==="wa"&&t.value.trim())galat("wa","#wa",CEK[1][2]());
-  else if(t.type==="number")gambar(true);
-  else if(t.id==="file")pilihFile(t);
+  if(t.name==="paket"){S.pcs=+t.value;S.qty=1;goyang();gambar()}
+  else if(t.name==="ambil"||t.name==="area"){S[t.name]=t.value;gambar();galat(t.name,"")}
 });
-document.addEventListener("input",e=>{
-  const t=e.target;
-  if(["nama","wa","ig","alamat"].includes(t.id)){S[t.id]=t.value;bersih(t.id);tombol();simpan()}
-  else if(t.id==="qty"){if(t.value===""||+t.value<1)return;S.qty=Math.min(99,Math.floor(+t.value));gambar()}
-  else if(t.id==="n-kebu"&&t.value!==""){setKebu(Math.floor(+t.value));gambar()}
-  else if(t.id==="n-kobu"&&t.value!==""){setKebu(S.isi.length-Math.floor(+t.value));gambar()}
-});
-document.addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.q){S.qty=Math.max(1,Math.min(99,S.qty+ +b.dataset.q));gambar(true)}
-  else if(b.dataset.k){setKebu(hitung().kebu+ +b.dataset.k);gambar(true)}
-  else if(b.dataset.i){S.isi[b.dataset.i]=S.isi[b.dataset.i]?0:1;gambar(true)}
-  else if(b.dataset.mix){S.isi=S.isi.map((_,i)=>b.dataset.mix==="kebu"?1:b.dataset.mix==="kobu"?0:i%2?0:1);gambar(true)}
-  else if(b.dataset.salin)salin(b.dataset.salin,b.dataset.nama+" disalin");
-});
-function pilihFile(t){
-  const f=t.files[0];if(!f)return;
-  const okJenis=/^image\//.test(f.type)||f.type==="application/pdf";
-  if(!okJenis||f.size>10*1024*1024){t.value="";$("#e-file").textContent=okJenis?"Ukurannya lebih dari 10 MB. Pilih file yang lebih kecil.":"Pilih file gambar atau PDF.";return}
-  pasangBukti(f);$("#e-file").textContent="";tombol();
+for(const k of["nama","wa","ig","alamat"])$(k).oninput=e=>{S[k]=e.target.value;if(k!=="ig"&&$("e-"+k).textContent)galat(k,CEK[k]());simpan()};
+$("wa").onblur=()=>S.wa.trim()&&galat("wa",CEK.wa());
+$$("[data-b]").forEach(b=>{b.onclick=()=>{S.bayar=b.dataset.b;gambar()};b.onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){S.bayar=S.bayar==="QRIS"?"SeaBank":"QRIS";gambar();document.querySelector("[data-b][aria-selected=true]").focus()}}});
+
+let tt;function toast(m){$("toast").textContent=m;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),1800)}
+async function salin(t){
+  let ok=true;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();ok=document.execCommand("copy");a.remove()}
+  toast(ok?"Tersalin":"Gagal menyalin");
 }
-function pasangBukti(f){
-  bukti=f;if(urlPrev)URL.revokeObjectURL(urlPrev);urlPrev=null;
-  const im=$("#prev");im.hidden=!(f&&/^image\//.test(f.type));if(!im.hidden)im.src=urlPrev=URL.createObjectURL(f);
-  $("#bukti").classList.toggle("ada",!!f);
-  $("#nm-file").textContent=f?f.name:"Pilih screenshot bukti bayar";$("#ket-file").textContent=f?"Ketuk untuk ganti":"Gambar atau PDF, maksimal 10 MB";
-}
-let tt;function toast(m){const d=$("#dlg");(d.open?d:document.body).append($("#toast"));$("#toast").textContent=m;$("#toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("#toast").classList.remove("on"),2000)}
-async function salin(t,m){
-  try{await navigator.clipboard.writeText(t)}
-  catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";($("#dlg").open?$("#dlg"):document.body).append(a);a.select();const ok=document.execCommand("copy");a.remove();if(!ok)return toast("Belum tersalin, tahan teksnya lalu salin")}
-  toast(m);
+$("c-total").onclick=()=>salin(String(H().total));
+$("c-rek").onclick=()=>salin("901651928456");
+let fileQr=null;fetch("assets/qris-rollit.png").then(r=>r.blob()).then(b=>fileQr=new File([b],"QRIS Roll It Love It.png",{type:"image/png"})).catch(()=>{});
+$("u-qr").onclick=async()=>{
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1;
+  if(ios&&fileQr&&navigator.canShare?.({files:[fileQr]})){try{await navigator.share({files:[fileQr]})}catch(e){}return}
+  const a=document.createElement("a");a.href="assets/qris-rollit.png";a.download="QRIS Roll It Love It.png";document.body.append(a);a.click();a.remove();toast("QR disimpan");
+};
+$("thumb").onclick=()=>$("file").click();
+$("file").onchange=e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  if(!/^image\/|^application\/pdf$/.test(f.type))return $("e-file").textContent="Harus gambar atau PDF";
+  if(f.size>10485760)return $("e-file").textContent="Maksimal 10 MB";
+  $("e-file").textContent="";pasang(f);gambar();
+};
+function pasang(f){
+  bukti=f;if(url)URL.revokeObjectURL(url);url=null;$("thumb").innerHTML="";if(!f)return;
+  if(/^image\//.test(f.type)){const i=new Image();i.alt="";i.src=url=URL.createObjectURL(f);$("thumb").append(i)}else $("thumb").innerHTML=ikon("foto");
 }
 
 /* ---------- kirim ---------- */
 function teks(){
-  const h=hitung(),b=["Halo Roll It Love It! Aku mau pesan:","",`${S.qty} × ${h.p.nama} (${h.pcs} pcs)`];
-  if(h.kebu)b.push(`- Kebu (keju): ${h.kebu}`);if(h.kobu)b.push(`- Kobu (kopi): ${h.kobu}`);
-  b.push("",`Nama: ${S.nama.trim()}`,`WhatsApp: wa.me/${noWa(S.wa)}`);
-  if(S.ig.trim())b.push(`Instagram: @${S.ig.trim().replace(/^.*instagram\.com\//i,"").replace(/[?/].*$/,"").replace(/^@/,"")}`);
-  if(S.ambil==="antar")b.push(`Diantar ke: ${S.alamat.trim()}`,`Area Dramaga: ${S.area}`,`Ongkir: ${h.gratis?"gratis":rp(h.ongkir)}`);
-  else b.push("Ambil sendiri di Kantin Sapta");
-  b.push("",`Total: ${rp(h.total)}`,`Bayar via: ${S.bayar}`,"Bukti pembayaran aku kirim di chat ini.");
-  return b.join("\n");
+  const h=H(),nm=h.p.pcs===1?"Satuan":`Paket ${h.p.pcs} pcs`,b=[`Halo, mau pesan ${h.n} roti!`,"",`${nm} × ${S.qty}`];
+  if(h.keju)b.push(`Kebu (keju): ${h.keju}`);if(h.kopi)b.push(`Kobu (kopi): ${h.kopi}`);
+  b.push("",`Nama: ${S.nama.trim()}`,`WA: wa.me/${noWa(S.wa)}`);
+  const ig=S.ig.trim().replace(/^.*instagram\.com\//i,"").replace(/[?/].*$/,"").replace(/^@/,"");if(h.p.ig&&ig)b.push(`IG: @${ig}`);
+  b.push(h.antar?`Antar: ${S.alamat.trim()}`:"Ambil di Kantin Sapta");
+  if(h.antar)b.push(`Ongkir: ${h.gratis?"gratis (Dramaga)":rp(h.ongkir)}`);
+  b.push("",`Total: ${rp(h.total)} (${S.bayar})`);return b.join("\n");
 }
-function bukaKirim(){
-  const t=teks();$("#ringkas").textContent=t;
-  $("#k-wa").href=`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(t)}`;
-  $("#ket-kirim").textContent=ADMIN_WA?"Kirim detailnya dulu, lalu foto bukti bayar di chat yang sama.":"Pilih chat admin Roll It Love It, kirim detailnya, lalu foto bukti bayar di chat yang sama.";
-  const bisa=!!(navigator.canShare&&bukti&&navigator.canShare({files:[bukti]}));
-  $("#k-foto").hidden=!bisa;$("#k-manual").hidden=bisa;
-  $("#dlg").showModal();
+function bukaWa(){
+  const u=`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(teks())}`;
+  if(!window.open(u,"_blank"))location.href=u;
+  $("k-wa").classList.add("beres");
+  const bisa=!!(bukti&&navigator.canShare?.({files:[bukti]}));$("k-foto").hidden=!bisa;
+  $("catat").textContent=bisa?"Kirim dua-duanya ke chat yang sama.":"Lampirkan foto bukti bayar di chat WhatsApp.";
 }
-$("#k-foto").onclick=async()=>{try{await navigator.share({files:[bukti]})}catch(e){if(e.name!=="AbortError"){$("#k-foto").hidden=true;$("#k-manual").hidden=false}}};
-$("#k-salin").onclick=()=>salin(teks(),"Teks pesanan disalin");
-$("#tutup").onclick=()=>$("#dlg").close();
-$("#dlg").addEventListener("click",e=>{if(e.target===$("#dlg"))$("#dlg").close()});
-$("#ulang").onclick=()=>{S=awal();$("#file").value="";pasangBukti(null);isiForm();CEK.forEach(c=>galat(c[0],c[1],""));gambar(true);$("#dlg").close();$("#pesan").scrollIntoView()};
-function isiForm(){for(const k of ["nama","wa","ig","alamat"])$("#"+k).value=S[k]}
-isiForm();gambar(true);
+$("k-wa").onclick=bukaWa;
+$("k-foto").onclick=async()=>{try{await navigator.share({files:[bukti]});$("k-foto").classList.add("beres")}catch(e){if(e.name!=="AbortError"){$("k-foto").hidden=true;$("catat").textContent="Lampirkan foto bukti bayar di chat WhatsApp."}}};
+$("ulang").onclick=()=>{S={...awal(),nama:S.nama,wa:S.wa,ig:S.ig};pasang(null);$$(".tugas").forEach(t=>t.classList.remove("beres"));isi();ke(1)};
+function isi(){for(const k of["nama","wa","ig","alamat"])$(k).value=S[k]}
+
+isi();
+// balik dari m-banking: lanjut di layar yang sama
+const mulai=Math.min(3,Math.max(1,HASH.indexOf(location.hash||"-")));
+history.replaceState({l:1},"",location.pathname+location.search);
+if(mulai>1&&(mulai<3||sah())){if(mulai===3)history.pushState({l:2},"","#data");ke(mulai)}else gambar();
+new ResizeObserver(()=>roti()).observe($("area"));
 </script>
 </body>
 </html>
